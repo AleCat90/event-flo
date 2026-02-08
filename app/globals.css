@@ -1,15 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Consolidated Theme Variables
+  - Single :root block holds all color tokens used across the app
+  - Dark mode overrides only background/foreground via prefers-color-scheme
+*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Palette tokens (match tailwind.config.js) */
+  --linen: #FAF7F2;
+  --sand: #E8D5C4;
+  --cream: #F5EDE4;
+  --clay: #C8896B;
+  --terracotta: #D4735E;
+  --marigold: #F4A460;
+  --saffron: #F4B03E;
+  --coral: #FF8C61;
+  --fuchsia: #D946B5; /* renamed to correct spelling */
+  --indigo: #6366F1;
+  --espresso: #2B1E1A;
+
+  /* UI colors */
+  --background: var(--linen);
+  --foreground: #111827; /* neutral dark text */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +36,74 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--linen);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--coral), var(--fuchsia));
+  border-radius: 6px;
+}
+
+/* Smooth animations */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Algolia search box custom styling */
+.ais-SearchBox-input {
+  font-family: inherit !important;
+}
+
+.ais-SearchBox-submit,
+.ais-SearchBox-reset {
+  padding: 0.5rem !important;
+}
+/* ================================
+  EVENT-FLO SUNRISE THEME (MVP)
+  (uses the consolidated variables above)
+  ================================ */
+
+/* Page backgrounds */
+.bg-sunrise {
+  background: linear-gradient(
+    135deg,
+    var(--linen) 0%,
+    var(--sand) 40%,
+    rgba(255, 140, 97, 0.15) 100%
+  );
+}
+
+/* Card styling */
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  border: 2px solid rgba(200, 137, 107, 0.25);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Primary CTA */
+.btn-primary {
+  background: linear-gradient(
+    90deg,
+    var(--terracotta),
+    var(--fuchsia)
+  );
+  color: white;
+  font-weight: 800;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(217, 70, 181, 0.35);
 }
